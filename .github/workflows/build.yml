@@ -20,10 +20,11 @@ jobs:
       - name: Install Official Theos & iOS 9.3 SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick zip unzip curl
+          sudo apt-get install -y imagemagick zip unzip curl git xz-utils
           GH="https://github.com"
-          bash -c "$(curl -fsSL https://githubusercontent.com)"
-          rm -rf "$THEOS/sdks/"*
+          git clone --recursive "${GH}/theos/theos.git" "$THEOS"
+          bash "$THEOS/bin/install-theos" --no-sdks
+          mkdir -p "$THEOS/sdks"
           curl -sL "${GH}/theos/sdks/releases/download/master-146e41f/iPhoneOS9.3.sdk.tar.xz" | tar -xJ -C "$THEOS/sdks"
         env:
           THEOS: /home/runner/theos
