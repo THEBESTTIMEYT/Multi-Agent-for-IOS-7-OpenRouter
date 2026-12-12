@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>ChatGPT iOS</string>
+	<string>Multi Agent</string>
 	<key>CFBundleExecutable</key>
 	<string>ChatGPTLegacy</string>
 	<key>CFBundleIconFiles</key>
