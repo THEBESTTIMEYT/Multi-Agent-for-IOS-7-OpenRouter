@@ -1,0 +1,16 @@
+Package: com.legacyios.chatgptopenrouter
+Version: 1.0.0
+Architecture: iphoneos-arm
+Maintainer: Legacy iOS Builder
+Installed-Size: 520
+Depends: firmware (>= 9.0)
+Filename: ./debs/com.legacyios.chatgptopenrouter_1.0.0_iphoneos-arm.deb
+Size: 391478
+MD5sum: 45bd9cb98bee444cdddbd27ee190d789
+SHA1: 61aad358109904d7bb89a5fe3cbd1b0207870985
+SHA256: 02d4e2191c49d46de9be2f3e518defeec053f02bcaf0914ffec70f6aeb711238
+Section: Utilities
+Description: Native iOS 9.3.5 ChatGPT client powered 100% by OpenRouter API.
+Author: Legacy iOS Builder
+Name: ChatGPT for Legacy iOS (OpenRouter)
+
