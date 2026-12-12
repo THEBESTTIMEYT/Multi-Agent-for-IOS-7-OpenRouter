@@ -5,5 +5,5 @@ Architecture: iphoneos-arm
 Description: AI Agent for IOS (7-10.3) powered by Open Router
 Maintainer: THEBESTTIMEYT1
 Author: THEBESTTIMEYT1
-Section: Apps
+Section: Utilities
 Depends: firmware (>= 7.0)
