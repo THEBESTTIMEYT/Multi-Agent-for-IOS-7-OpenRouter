@@ -55,10 +55,15 @@ jobs:
           mkdir -p repo/debs
           cp packages/*.deb repo/debs/
           ICON_SRC=$(find Resources -iname "cydiaicon.*" | head -n 1)
+          if [ -z "$ICON_SRC" ] && [ -f "Resources/app_icon.jpg" ]; then
+            ICON_SRC="Resources/app_icon.jpg"
+          fi
           if [ -n "$ICON_SRC" ]; then
-            convert "$ICON_SRC" -resize 120x120 repo/CydiaIcon.png
-          elif [ -f "Resources/app_icon.jpg" ]; then
-            convert Resources/app_icon.jpg -resize 120x120 repo/CydiaIcon.png
+            convert "$ICON_SRC" -resize 120x120^ -gravity center -extent 120x120 \
+              \( +clone -alpha extract -draw 'fill black polygon 0,0 0,26 26,0 fill white circle 26,26 26,0' \
+              \( +clone -flip \) -compose Multiply -composite \
+              \( +clone -flop \) -compose Multiply -composite \) \
+              -alpha off -compose CopyOpacity -composite repo/CydiaIcon.png
           fi
           cd repo
           dpkg-scanpackages -m ./debs > Packages
