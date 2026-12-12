@@ -1,9 +1,12 @@
-name: Build iPad 2 IPA (iOS 9.3.5 armv7)
+name: Build iPad 2 IPA & Deploy Cydia Repo
 
 on:
   push:
     branches: [ "main", "master" ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-ipa:
@@ -17,10 +20,10 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      - name: Install Official Theos & iOS 10.3 SDK (Targets iOS 9.3 armv7)
+      - name: Install Official Theos & iOS 10.3 SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick zip unzip curl git xz-utils
+          sudo apt-get install -y imagemagick zip unzip curl git xz-utils dpkg-dev bzip2
           GH="https://github.com"
           git clone --recursive "${GH}/theos/theos.git" "$THEOS"
           bash "$THEOS/bin/install-theos" --no-sdks
@@ -46,6 +49,30 @@ jobs:
           (cd dist && zip -qr ../ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa Payload)
         env:
           THEOS: /home/runner/theos
+
+      - name: Prepare Cydia Repo Files
+        run: |
+          mkdir -p repo/debs
+          cp packages/*.deb repo/debs/
+          cd repo
+          dpkg-scanpackages -m ./debs > Packages
+          bzip2 -c9 Packages > Packages.bz2
+          cat <<EOF > Release
+          Origin: iPad Legacy AI Repo
+          Label: iPad Legacy AI
+          Suite: stable
+          Version: 1.0
+          Codename: ios
+          Architectures: iphoneos-arm
+          Components: main
+          Description: OpenRouter AI Client for Legacy iOS
+          EOF
+
+      - name: Deploy Cydia Repo to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./ios-legacy-ipa/repo
 
       - name: Upload IPA & DEB Artifacts
         uses: actions/upload-artifact@v4
