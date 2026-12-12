@@ -58,8 +58,8 @@ jobs:
           dpkg-scanpackages -m ./debs > Packages
           bzip2 -c9 Packages > Packages.bz2
           cat <<EOF > Release
-          Origin: iPad Legacy AI Repo
-          Label: iPad Legacy AI
+          Origin: THEBESTIMEYT1 Repo
+          Label: THEBESTIMEYT1
           Suite: stable
           Version: 1.0
           Codename: ios
@@ -68,10 +68,12 @@ jobs:
           Description: OpenRouter AI Client for Legacy iOS
           EOF
 
-      - name: Deploy Cydia Repo to GitHub Pages
+      - name: Deploy Cydia Repo to Short URL Repo
         uses: peaceiris/actions-gh-pages@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          personal_token: ${{ secrets.REPO_DEPLOY_TOKEN }}
+          external_repository: THEBESTIMEYT1/thebestimeyt1.github.io
+          publish_branch: main
           publish_dir: ./ios-legacy-ipa/repo
 
       - name: Upload IPA & DEB Artifacts
