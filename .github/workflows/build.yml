@@ -72,7 +72,7 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.REPO_DEPLOY_TOKEN }}
-          external_repository: THEBESTIMEYT1/thebestimeyt1.github.io
+          external_repository: THEBESTTIMEYT1/THEBESTTIMEYT1.github.io
           publish_branch: main
           publish_dir: ./ios-legacy-ipa/repo
 
