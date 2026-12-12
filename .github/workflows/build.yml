@@ -23,7 +23,7 @@ jobs:
       - name: Install Official Theos & iOS 10.3 SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick zip unzip curl git xz-utils dpkg-dev bzip2
+          sudo apt-get install -y imagemagick zip unzip curl git xz-utils dpkg-dev bzip2 gzip
           GH="https://github.com"
           git clone --recursive "${GH}/theos/theos.git" "$THEOS"
           bash "$THEOS/bin/install-theos" --no-sdks
@@ -54,11 +54,15 @@ jobs:
         run: |
           mkdir -p repo/debs
           cp packages/*.deb repo/debs/
-          if [ -f "Resources/CydiaIcon.png" ]; then
-            convert Resources/CydiaIcon.png -resize 120x120 repo/CydiaIcon.png
+          ICON_SRC=$(find Resources -iname "cydiaicon.*" | head -n 1)
+          if [ -n "$ICON_SRC" ]; then
+            convert "$ICON_SRC" -resize 120x120 repo/CydiaIcon.png
+          elif [ -f "Resources/app_icon.jpg" ]; then
+            convert Resources/app_icon.jpg -resize 120x120 repo/CydiaIcon.png
           fi
           cd repo
           dpkg-scanpackages -m ./debs > Packages
+          gzip -c9 Packages > Packages.gz
           bzip2 -c9 Packages > Packages.bz2
           cat <<EOF > Release
           Origin: THEBESTTIMEYT1 Repo
