@@ -1,0 +1,6 @@
+{
+  "name": "ChatGPT for Legacy iOS",
+  "description": "A rebuilt ChatGPT for Legacy iOS client powered 100% by OpenRouter with classic iOS 6 skeuomorphic UI and Legacy Safari mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

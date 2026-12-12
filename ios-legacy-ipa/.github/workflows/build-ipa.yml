@@ -1,0 +1,63 @@
+name: Build iPad 2 IPA (iOS 9.3.5 armv7)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Theos on Ubuntu
+        uses: beerpiss/theos-action@v1
+        with:
+          cache: true
+
+      - name: Install Build Helpers & Ensure iPhoneOS 9.3 SDK
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq curl zip imagemagick xz-utils
+          mkdir -p "$THEOS/sdks"
+          if [ ! -d "$THEOS/sdks/iPhoneOS9.3.sdk" ]; then
+            SDK_URL=$(curl -sL "https://api.github.com/repos/theos/sdks/releases/latest" | jq -r '.assets[] | select(.name == "iPhoneOS9.3.sdk.tar.xz") | .browser_download_url')
+            if [ -z "$SDK_URL" ] || [ "$SDK_URL" = "null" ]; then
+              SDK_URL=$(curl -sL "https://api.github.com/repos/theos/sdks/releases" | jq -r '.[].assets[] | select(.name == "iPhoneOS9.3.sdk.tar.xz") | .browser_download_url' | head -n 1)
+            fi
+            echo "Downloading $SDK_URL"
+            curl -sL "$SDK_URL" | tar -xJ -C "$THEOS/sdks"
+          fi
+        env:
+          THEOS: ${{ github.workspace }}/theos
+
+      - name: Generate App Icons from Source Image
+        run: |
+          if [ -f "Resources/app_icon.jpg" ]; then
+            convert Resources/app_icon.jpg -resize 76x76 Resources/Icon-76.png
+            convert Resources/app_icon.jpg -resize 152x152 Resources/Icon-76@2x.png
+            convert Resources/app_icon.jpg -resize 120x120 Resources/Icon-60@2x.png
+          fi
+
+      - name: Compile armv7 App & Package IPA
+        run: |
+          make package FINALPACKAGE=1
+          mkdir -p dist/Payload
+          cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
+          if command -v ldid >/dev/null 2>&1; then
+            ldid -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
+          fi
+          (cd dist && zip -qr ../ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa Payload)
+        env:
+          THEOS: ${{ github.workspace }}/theos
+
+      - name: Upload IPA & DEB Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChatGPTLegacy-iPad2-iOS9
+          path: |
+            ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa
+            packages/*.deb

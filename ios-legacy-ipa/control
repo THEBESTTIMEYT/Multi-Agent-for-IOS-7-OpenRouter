@@ -1,0 +1,9 @@
+Package: com.legacyios.chatgptopenrouter
+Name: ChatGPT for Legacy iOS (OpenRouter)
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Native iOS 9.3.5 ChatGPT client powered 100% by OpenRouter API.
+Maintainer: Legacy iOS Builder
+Author: Legacy iOS Builder
+Section: Utilities
+Depends: firmware (>= 9.0)
