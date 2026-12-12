@@ -37,7 +37,7 @@ jobs:
 
       - name: Compile armv7 App & Package IPA
         run: |
-          make package FINALPACKAGE=1
+          make package FINALPACKAGE=1 ADDITIONAL_CFLAGS="-fno-modules" ADDITIONAL_OBJCFLAGS="-fno-modules"
           mkdir -p dist/Payload
           cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
           ldid -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
@@ -52,3 +52,4 @@ jobs:
           path: |
             ios-legacy-ipa/ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa
             ios-legacy-ipa/packages/*.deb
+
