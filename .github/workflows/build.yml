@@ -50,16 +50,21 @@ jobs:
         env:
           THEOS: /home/runner/theos
 
-      - name: Prepare Cydia Repo Files
+            - name: Prepare Cydia Repo Files
         run: |
           mkdir -p repo/debs
           cp packages/*.deb repo/debs/
+          if [ -f "Resources/CydiaIcon.png" ]; then
+            convert Resources/CydiaIcon.png -resize 120x120 repo/CydiaIcon.png
+          elif [ -f "Resources/app_icon.jpg" ]; then
+            convert Resources/app_icon.jpg -resize 120x120 repo/CydiaIcon.png
+          fi
           cd repo
           dpkg-scanpackages -m ./debs > Packages
           bzip2 -c9 Packages > Packages.bz2
           cat <<EOF > Release
-          Origin: THEBESTIMEYT1 Repo
-          Label: THEBESTIMEYT1
+          Origin: THEBESTTIMEYT1 Repo
+          Label: THEBESTTIMEYT1
           Suite: stable
           Version: 1.0
           Codename: ios
