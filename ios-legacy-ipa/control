@@ -1,9 +1,9 @@
-Package: com.legacyios.chatgptopenrouter
-Name: ChatGPT for Legacy iOS (OpenRouter)
-Version: 1.0.0
+Package: com.thebesttimeyt1.multiagent
+Name: Multi Agent for Leagcy IOS (Open Router)
+Version: 0.3
 Architecture: iphoneos-arm
-Description: Native iOS 9.3.5 ChatGPT client powered 100% by OpenRouter API.
-Maintainer: Legacy iOS Builder
-Author: Legacy iOS Builder
-Section: Utilities
-Depends: firmware (>= 9.0)
+Description: AI Agent for IOS (7-10.3) powered by Open Router
+Maintainer: THEBESTTIMEYT1
+Author: THEBESTTIMEYT1
+Section: Apps
+Depends: firmware (>= 7.0)
