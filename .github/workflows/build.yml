@@ -20,9 +20,11 @@ jobs:
       - name: Setup Theos & iOS 9.3 SDK on macOS
         run: |
           brew install ldid imagemagick xz jq
-          git clone --recursive https://github.com "$THEOS"
+          REPO_BASE="https://github.com"
+          git clone --recursive "${REPO_BASE}/theos/theos.git" "$THEOS"
           mkdir -p "$THEOS/sdks"
-          curl -sL "https://github.com" | tar -xJ -C "$THEOS/sdks"
+          SDK_URL=$(curl -sL "https://github.com" | jq -r '.[].assets[] | select(.name == "iPhoneOS9.3.sdk.tar.xz") | .browser_download_url' | head -n 1)
+          curl -sL "$SDK_URL" | tar -xJ -C "$THEOS/sdks"
         env:
           THEOS: ${{ github.workspace }}/theos
 
