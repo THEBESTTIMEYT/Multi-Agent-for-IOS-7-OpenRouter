@@ -484,7 +484,7 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     ChatBubbleCell *cell = [tableView dequeueReusableCellWithIdentifier:@"BubbleCell" forIndexPath:indexPath];
     NSDictionary *msg = self.messages[(NSUInteger)indexPath.row];
-    BOOL blueTheme = [[NSUserDefaults standardUserDefaults] integerForKey:kPrefBubbleTheme] == 1;
+    BOOL blueTheme = [[NSUserDefaults standardUserDefaults] integerForKey:@"kPrefBubbleTheme"] == 1;
     [cell configureWithRole:msg[@"role"] ?: @"assistant"
                        text:msg[@"content"] ?: @""
                   blueTheme:blueTheme
