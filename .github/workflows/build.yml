@@ -17,17 +17,16 @@ jobs:
       - name: Checkout Source
         uses: actions/checkout@v4
 
-      - name: Setup Theos & Toolchain on Ubuntu
+      - name: Install Official Theos & iOS 9.3 SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential fakeroot git perl zip unzip curl xz-utils imagemagick clang lld llvm
+          sudo apt-get install -y imagemagick zip unzip curl
           GH="https://github.com"
-          git clone --recursive "${GH}/theos/theos.git" "$THEOS"
-          mkdir -p "$THEOS/toolchain/linux/iphone" "$THEOS/sdks"
-          curl -sL "${GH}/sbingner/llvm-project/releases/download/v10.0.0-1/linux-ios-arm64e-clang-toolchain.tar.lzma" | tar --lzma -x -C "$THEOS/toolchain/linux/iphone" || true
+          bash -c "$(curl -fsSL https://githubusercontent.com)"
+          rm -rf "$THEOS/sdks/"*
           curl -sL "${GH}/theos/sdks/releases/download/master-146e41f/iPhoneOS9.3.sdk.tar.xz" | tar -xJ -C "$THEOS/sdks"
         env:
-          THEOS: ${{ github.workspace }}/theos
+          THEOS: /home/runner/theos
 
       - name: Generate App Icons from Source Image
         run: |
@@ -42,12 +41,10 @@ jobs:
           make package FINALPACKAGE=1
           mkdir -p dist/Payload
           cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
-          if [ -f "$THEOS/toolchain/linux/iphone/bin/ldid" ]; then
-            "$THEOS/toolchain/linux/iphone/bin/ldid" -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
-          fi
+          "$THEOS/toolchain/linux/iphone/bin/ldid" -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
           (cd dist && zip -qr ../ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa Payload)
         env:
-          THEOS: ${{ github.workspace }}/theos
+          THEOS: /home/runner/theos
 
       - name: Upload IPA & DEB Artifacts
         uses: actions/upload-artifact@v4
