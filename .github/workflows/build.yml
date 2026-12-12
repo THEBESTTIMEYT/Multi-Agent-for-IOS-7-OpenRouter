@@ -39,7 +39,7 @@ jobs:
 
       - name: Compile armv7 App & Package IPA
         run: |
-          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:9.3
+          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0
           mkdir -p dist/Payload
           cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
           "$THEOS/toolchain/linux/iphone/bin/ldid" -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
