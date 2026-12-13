@@ -106,9 +106,9 @@ jobs:
           <body>
             <div class="card">
               <img class="icon" src="CydiaIcon.png" alt="Icon">
-              <h1 id="title">Multi Agent Cydia Repo</h1>
+              <h1 id="title">Multi Agent Cydia Repo by THEBESTTIMEYT</h1>
               <p id="desc">OpenRouter AI Client for Legacy iOS (iOS 7.0 – 10.3.4).</p>
-              <a id="btnCydia" class="btn btn-cydia" href="cydia://url/https://saurik.com">Add to Cydia</a>
+              <a id="btnCydia" class="btn btn-cydia" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://thebesttimeyt.github.io">Add to Cydia</a>
               <a id="btnGithub" class="btn btn-github" href="https://github.com/THEBESTTIMEYT/Multi-Agent-for-IOS-7-OpenRouter">GitHub Project Page</a>
               <button id="btnCopy" class="btn btn-copy" onclick="copyRepo()">Copy Repo URL</button>
             </div>
@@ -116,14 +116,14 @@ jobs:
               var isAr = (navigator.language || navigator.userLanguage || '').toLowerCase().indexOf('ar') === 0;
               if (isAr) {
                 document.documentElement.dir = 'rtl';
-                document.getElementById('title').innerText = 'سورس Multi Agent للسيديا';
+                document.getElementById('title').innerText = 'سورس Multi Agent للسيديا بواسطة THEBESTTIMEYT';
                 document.getElementById('desc').innerText = 'تطبيق ذكاء اصطناعي متعدد النماذج لأجهزة iOS القديمة (7.0 إلى 10.3.4).';
                 document.getElementById('btnCydia').innerText = 'إضافة السورس إلى Cydia';
                 document.getElementById('btnGithub').innerText = 'صفحة المشروع على GitHub';
                 document.getElementById('btnCopy').innerText = 'نسخ رابط السورس';
               }
               function copyRepo() {
-                var url = 'https://github.io';
+                var url = 'https://thebesttimeyt.github.io/';
                 if (navigator.clipboard) {
                   navigator.clipboard.writeText(url);
                 } else {
