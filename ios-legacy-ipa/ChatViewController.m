@@ -295,7 +295,7 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
         return;
     }
     id item = self.messages[indexPath.row];
-    NSString *text = [item isKindOfClass:[NSDictionary class]] ? (item[@"text"] ?: @"") : [item description];
+    NSString *text = [item isKindOfClass:[NSDictionary class]] ? (item[@"content"] ?: @"") : [item description];
     if (text.length > 0) {
         [UIPasteboard generalPasteboard].string = text;
     }
@@ -378,13 +378,19 @@ if ([UIAlertController class]) {
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     NSString *apiKey = [[ud stringForKey:@"or_api_key"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] ?: @"";
     if (apiKey.length == 0) {
+    if ([UIAlertController class]) {
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." preferredStyle:UIAlertControllerStyleAlert];
         [alert addAction:[UIAlertAction actionWithTitle:@"Settings" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
             [self openSettings];
         }]];
         [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
-        return;
+    } else {
+        UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+        [legacyAlert show];
+    }
+    return;
+}
     }
 
     self.inputField.text = @"";
@@ -495,7 +501,7 @@ if ([UIAlertController class]) {
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
     ChatBubbleCell *cell = [tableView dequeueReusableCellWithIdentifier:@"BubbleCell" forIndexPath:indexPath];
     NSDictionary *msg = self.messages[(NSUInteger)indexPath.row];
-    BOOL blueTheme = [[NSUserDefaults standardUserDefaults] integerForKey:@"kPrefBubbleTheme"] == 1;
+    BOOL blueTheme = [[NSUserDefaults standardUserDefaults] integerForKey:@"or_bubble_theme"] == 1;
     [cell configureWithRole:msg[@"role"] ?: @"assistant"
                        text:msg[@"content"] ?: @""
                   blueTheme:blueTheme
