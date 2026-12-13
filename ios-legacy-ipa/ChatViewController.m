@@ -1,6 +1,7 @@
 #import "ChatViewController.h"
 #import "ModelPickerViewController.h"
 #import "SettingsViewController.h"
+#import <Security/Security.h>
 
 static NSString * const kSavedMessagesKey = @"or_saved_messages_v1";
 static NSString * const kSavedModelIdKey = @"or_selected_model_id";
