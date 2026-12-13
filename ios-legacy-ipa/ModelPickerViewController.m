@@ -115,9 +115,11 @@
     } else {
         NSMutableArray *matches = [NSMutableArray array];
         for (NSDictionary *m in self.allModels) {
-            NSString *mid = [m[@"id"] lowercaseString];
-            NSString *mname = [m[@"name"] lowercaseString];
-            if ([mid containsString:trimmed] || [mname containsString:trimmed]) {
+            NSString *mid = [m[@"id"] isKindOfClass:[NSString class]] ? m[@"id"] : @"";
+            NSString *mname = [m[@"name"] isKindOfClass:[NSString class]] ? m[@"name"] : @"";
+            BOOL matchID = [mid rangeOfString:trimmed options:NSCaseInsensitiveSearch].location != NSNotFound;
+            BOOL matchName = [mname rangeOfString:trimmed options:NSCaseInsensitiveSearch].location != NSNotFound;
+            if (matchID || matchName) {
                 [matches addObject:m];
             }
         }
