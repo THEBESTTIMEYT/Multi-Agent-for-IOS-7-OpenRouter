@@ -23,7 +23,7 @@ jobs:
       - name: Install Official Theos & iOS 10.3 SDK
         run: |
           sudo apt-get update
-          sudo apt-get install -y imagemagick zip unzip curl git xz-utils dpkg-dev bzip2 gzip
+          sudo apt-get install -y imagemagick zip unzip curl git xz-utils dpkg-dev bzip2 gzip python3
           GH="https://github.com"
           git clone --recursive "${GH}/theos/theos.git" "$THEOS"
           bash "$THEOS/bin/install-theos" --no-sdks
@@ -40,9 +40,11 @@ jobs:
             convert Resources/app_icon.jpg -resize 120x120 Resources/Icon-60@2x.png
           fi
 
-      - name: Compile armv7 App & Package IPA
+      - name: Compile armv7 App & Patch for iOS 7.0+
         run: |
-          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0 LEGACYFLAGS=""
+          make stage FINALPACKAGE=1 TARGET=iphone:clang:10.3:9.0
+          python3 -c 'import plistlib; p=".theos/_/Applications/ChatGPTLegacy.app/Info.plist"; d=plistlib.load(open(p,"rb")); d["MinimumOSVersion"]="7.0"; plistlib.dump(d,open(p,"wb"))'
+          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:9.0
           mkdir -p dist/Payload
           cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
           "$THEOS/toolchain/linux/iphone/bin/ldid" -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
@@ -73,7 +75,7 @@ jobs:
           Origin: THEBESTTIMEYT1 Repo
           Label: THEBESTTIMEYT1
           Suite: stable
-          Version: 0.4
+          Version: 1.0
           Codename: ios
           Architectures: iphoneos-arm
           Components: main
