@@ -285,6 +285,20 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
     NSIndexPath *last = [NSIndexPath indexPathForRow:(NSInteger)self.messages.count - 1 inSection:0];
     [self.tableView scrollToRowAtIndexPath:last atScrollPosition:UITableViewScrollPositionBottom animated:animated];
 }
+- (void)handleLongPress:(UILongPressGestureRecognizer *)gesture {
+    if (gesture.state != UIGestureRecognizerStateBegan) {
+        return;
+    }
+    CGPoint point = [gesture locationInView:self.tableView];
+    NSIndexPath *indexPath = [self.tableView indexPathForRowAtPoint:point];
+    if (!indexPath || indexPath.row < 0 || indexPath.row >= (NSInteger)self.messages.count) {
+        return;
+    }
+    id item = self.messages[indexPath.row];
+    NSString *text = [item isKindOfClass:[NSDictionary class]] ? (item[@"text"] ?: @"") : [item description];
+    if (text.length > 0) {
+        [UIPasteboard generalPasteboard].string = text;
+    }
 
 if ([UIAlertController class]) {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Copied" message:@"Message copied to clipboard." preferredStyle:UIAlertControllerStyleAlert];
@@ -294,7 +308,7 @@ if ([UIAlertController class]) {
     UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"Copied" message:@"Message copied to clipboard." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
     [legacyAlert show];
 }
-
+}
 - (void)openModelPicker {
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     ModelPickerViewController *picker = [[ModelPickerViewController alloc] init];
