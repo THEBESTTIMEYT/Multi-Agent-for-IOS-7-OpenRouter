@@ -444,7 +444,8 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
     [req setValue:@"https://github.com/chatgpt-legacy-ios" forHTTPHeaderField:@"HTTP-Referer"];
     [req setValue:@"ChatGPT for Legacy iOS" forHTTPHeaderField:@"X-Title"];
 
-    NSURLSessionDataTask *task = [[NSURLSession sharedSession] dataTaskWithRequest:req completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
+    NSURLSession *session = [NSURLSession sessionWithConfiguration:[NSURLSessionConfiguration defaultSessionConfiguration] delegate:self delegateQueue:nil];
+NSURLSessionDataTask *task = [session dataTaskWithRequest:req completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             self.isSending = NO;
             self.sendButton.enabled = YES;
