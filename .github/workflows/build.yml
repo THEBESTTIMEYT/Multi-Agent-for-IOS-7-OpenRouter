@@ -74,8 +74,8 @@ jobs:
           gzip -c9 Packages > Packages.gz
           bzip2 -c9 Packages > Packages.bz2
           cat <<EOF > Release
-          Origin: THEBESTTIMEYT1 Repo
-          Label: THEBESTTIMEYT1
+          Origin: THEBESTTIMEYT Repo
+          Label: THEBESTTIMEYT
           Suite: stable
           Version: 1.0
           Codename: ios
@@ -88,7 +88,7 @@ jobs:
         uses: peaceiris/actions-gh-pages@v4
         with:
           personal_token: ${{ secrets.REPO_DEPLOY_TOKEN }}
-          external_repository: THEBESTTIMEYT1/THEBESTTIMEYT1.github.io
+          external_repository: THEBESTTIMEYT/THEBESTTIMEYT.github.io
           publish_branch: main
           publish_dir: ./ios-legacy-ipa/repo
 
