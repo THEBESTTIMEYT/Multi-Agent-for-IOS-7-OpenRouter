@@ -42,15 +42,16 @@ jobs:
 
       - name: Compile armv7 App & Patch for iOS 7.0+
         run: |
-          make stage FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0 LEGACYFLAGS=""
+          make stage FINALPACKAGE=1 TARGET=iphone:clang:10.3:9.0
           python3 -c 'import plistlib; p=".theos/_/Applications/ChatGPTLegacy.app/Info.plist"; d=plistlib.load(open(p,"rb")); d["MinimumOSVersion"]="7.0"; plistlib.dump(d,open(p,"wb"))'
-          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0
+          make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:9.0
           mkdir -p dist/Payload
           cp -R .theos/_/Applications/ChatGPTLegacy.app dist/Payload/ChatGPTLegacy.app
           "$THEOS/toolchain/linux/iphone/bin/ldid" -S dist/Payload/ChatGPTLegacy.app/ChatGPTLegacy || true
           (cd dist && zip -qr ../ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa Payload)
         env:
           THEOS: /home/runner/theos
+
 
       - name: Prepare Cydia Repo Files
         run: |
