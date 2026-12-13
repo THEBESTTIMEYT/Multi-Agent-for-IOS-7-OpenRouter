@@ -54,7 +54,7 @@ jobs:
         env:
           THEOS: /home/runner/theos
 
-      - name: Prepare Cydia Repo Files
+      - name: Prepare Cydia Repo Files & Landing Page
         run: |
           mkdir -p repo/debs
           cp packages/*.deb repo/debs/
@@ -82,6 +82,63 @@ jobs:
           Architectures: iphoneos-arm
           Components: main
           Description: OpenRouter AI Client for Legacy iOS
+          EOF
+
+          cat <<'EOF' > index.html
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Multi Agent - Cydia Repo</title>
+            <style>
+              body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: #f2f2f7; color: #1c1c1e; margin: 0; padding: 20px; text-align: center; }
+              .card { max-width: 440px; margin: 30px auto; background: #fff; border-radius: 20px; padding: 28px 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+              img.icon { width: 84px; height: 84px; border-radius: 18px; margin-bottom: 12px; }
+              h1 { font-size: 22px; margin: 6px 0; }
+              p { color: #636366; font-size: 15px; line-height: 1.5; margin-bottom: 22px; }
+              .btn { display: block; width: 100%; box-sizing: border-box; padding: 14px; margin: 10px 0; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 16px; border: none; cursor: pointer; }
+              .btn-cydia { background: #8c6239; color: #fff; }
+              .btn-github { background: #24292e; color: #fff; }
+              .btn-copy { background: #e5e5ea; color: #1c1c1e; }
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <img class="icon" src="CydiaIcon.png" alt="Icon">
+              <h1 id="title">Multi Agent Cydia Repo</h1>
+              <p id="desc">OpenRouter AI Client for Legacy iOS (iOS 7.0 – 10.3.4).</p>
+              <a id="btnCydia" class="btn btn-cydia" href="cydia://url/https://saurik.com">Add to Cydia</a>
+              <a id="btnGithub" class="btn btn-github" href="https://github.com/THEBESTTIMEYT/Multi-Agent-for-IOS-7-OpenRouter">GitHub Project Page</a>
+              <button id="btnCopy" class="btn btn-copy" onclick="copyRepo()">Copy Repo URL</button>
+            </div>
+            <script>
+              var isAr = (navigator.language || navigator.userLanguage || '').toLowerCase().indexOf('ar') === 0;
+              if (isAr) {
+                document.documentElement.dir = 'rtl';
+                document.getElementById('title').innerText = 'سورس Multi Agent للسيديا';
+                document.getElementById('desc').innerText = 'تطبيق ذكاء اصطناعي متعدد النماذج لأجهزة iOS القديمة (7.0 إلى 10.3.4).';
+                document.getElementById('btnCydia').innerText = 'إضافة السورس إلى Cydia';
+                document.getElementById('btnGithub').innerText = 'صفحة المشروع على GitHub';
+                document.getElementById('btnCopy').innerText = 'نسخ رابط السورس';
+              }
+              function copyRepo() {
+                var url = 'https://github.io';
+                if (navigator.clipboard) {
+                  navigator.clipboard.writeText(url);
+                } else {
+                  var inp = document.createElement('input');
+                  inp.value = url;
+                  document.body.appendChild(inp);
+                  inp.select();
+                  document.execCommand('copy');
+                  document.body.removeChild(inp);
+                }
+                alert(isAr ? 'تم نسخ رابط السورس!' : 'Repo URL copied!');
+              }
+            </script>
+          </body>
+          </html>
           EOF
 
       - name: Deploy Cydia Repo to Short URL Repo
