@@ -32,8 +32,10 @@ jobs:
         env:
           THEOS: /home/runner/theos
 
-      - name: Generate App Icons from Source Image
+      - name: Generate App Icons & Bundle ISRG Root X1 Cert
         run: |
+          LE="https://letsencrypt.org"
+          curl -sL "${LE}/certs/isrgrootx1.der" -o Resources/isrgrootx1.der
           if [ -f "Resources/app_icon.jpg" ]; then
             convert Resources/app_icon.jpg -resize 76x76 Resources/Icon-76.png
             convert Resources/app_icon.jpg -resize 152x152 Resources/Icon-76@2x.png
@@ -51,7 +53,6 @@ jobs:
           (cd dist && zip -qr ../ChatGPTLegacy-iPad2-iOS9-OpenRouter.ipa Payload)
         env:
           THEOS: /home/runner/theos
-
 
       - name: Prepare Cydia Repo Files
         run: |
