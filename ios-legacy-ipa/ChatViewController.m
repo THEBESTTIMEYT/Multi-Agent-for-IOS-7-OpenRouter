@@ -498,6 +498,30 @@ NSURLSessionDataTask *task = [session dataTaskWithRequest:req completionHandler:
     }];
     [task resume];
 }
+- (void)URLSession:(NSURLSession *)session didReceiveChallenge:(NSURLAuthenticationChallenge *)challenge completionHandler:(void (^)(NSURLSessionAuthChallengeDisposition, NSURLCredential *))completionHandler {
+    if ([challenge.protectionSpace.authenticationMethod isEqualToString:NSURLAuthenticationMethodServerTrust]) {
+        SecTrustRef serverTrust = challenge.protectionSpace.serverTrust;
+        NSString *certPath = [[NSBundle mainBundle] pathForResource:@"isrgrootx1" ofType:@"der"];
+        if (certPath && serverTrust) {
+            NSData *certData = [NSData dataWithContentsOfFile:certPath];
+            SecCertificateRef rootCert = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)certData);
+            if (rootCert) {
+                CFArrayRef certs = CFArrayCreate(NULL, (const void **)&rootCert, 1, &kCFTypeArrayCallBacks);
+                SecTrustSetAnchorCertificates(serverTrust, certs);
+                SecTrustSetAnchorCertificatesOnly(serverTrust, NO);
+                CFRelease(certs);
+                CFRelease(rootCert);
+            }
+        }
+        SecTrustResultType result = kSecTrustResultInvalid;
+        if (serverTrust && SecTrustEvaluate(serverTrust, &result) == errSecSuccess &&
+            (result == kSecTrustResultUnspecified || result == kSecTrustResultProceed)) {
+            completionHandler(NSURLSessionAuthChallengeUseCredential, [NSURLCredential credentialForTrust:serverTrust]);
+            return;
+        }
+    }
+    completionHandler(NSURLSessionAuthChallengePerformDefaultHandling, nil);
+}
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return (NSInteger)self.messages.count;
