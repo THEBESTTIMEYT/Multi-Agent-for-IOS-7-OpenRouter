@@ -42,7 +42,7 @@ jobs:
 
       - name: Compile armv7 App & Patch for iOS 7.0+
         run: |
-          make stage FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0
+          make stage FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0 LEGACYFLAGS=""
           python3 -c 'import plistlib; p=".theos/_/Applications/ChatGPTLegacy.app/Info.plist"; d=plistlib.load(open(p,"rb")); d["MinimumOSVersion"]="7.0"; plistlib.dump(d,open(p,"wb"))'
           make package FINALPACKAGE=1 TARGET=iphone:clang:10.3:7.0
           mkdir -p dist/Payload
