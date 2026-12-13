@@ -3,7 +3,7 @@ Name: Multi Agent for Leagcy IOS (Open Router)
 Version: 0.4
 Architecture: iphoneos-arm
 Description: AI Agent for IOS (7-10.3) powered by Open Router
-Maintainer: THEBESTTIMEYT1
-Author: THEBESTTIMEYT1
+Maintainer: THEBESTTIMEYT
+Author: THEBESTTIMEYT
 Section: Utilities
 Depends: firmware (>= 7.0)
