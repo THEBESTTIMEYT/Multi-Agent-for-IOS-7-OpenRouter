@@ -163,7 +163,9 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
     self.tableView.dataSource = self;
     self.tableView.delegate = self;
     self.tableView.estimatedRowHeight = 68.0;
-    self.tableView.rowHeight = UITableViewAutomaticDimension;
+    if ([UIAlertController class]) {
+        self.tableView.rowHeight = UITableViewAutomaticDimension;
+    }
     self.tableView.keyboardDismissMode = UIScrollViewKeyboardDismissModeInteractive;
     [self.tableView registerClass:[ChatBubbleCell class] forCellReuseIdentifier:@"BubbleCell"];
     [self.view addSubview:self.tableView];
@@ -285,6 +287,7 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
     NSIndexPath *last = [NSIndexPath indexPathForRow:(NSInteger)self.messages.count - 1 inSection:0];
     [self.tableView scrollToRowAtIndexPath:last atScrollPosition:UITableViewScrollPositionBottom animated:animated];
 }
+
 - (void)handleLongPress:(UILongPressGestureRecognizer *)gesture {
     if (gesture.state != UIGestureRecognizerStateBegan) {
         return;
@@ -300,15 +303,16 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
         [UIPasteboard generalPasteboard].string = text;
     }
 
-if ([UIAlertController class]) {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Copied" message:@"Message copied to clipboard." preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
-    [self presentViewController:alert animated:YES completion:nil];
-} else {
-    UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"Copied" message:@"Message copied to clipboard." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
-    [legacyAlert show];
+    if ([UIAlertController class]) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Copied" message:@"Message copied to clipboard." preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
+    } else {
+        UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"Copied" message:@"Message copied to clipboard." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+        [legacyAlert show];
+    }
 }
-}
+
 - (void)openModelPicker {
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     ModelPickerViewController *picker = [[ModelPickerViewController alloc] init];
@@ -378,19 +382,18 @@ if ([UIAlertController class]) {
     NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
     NSString *apiKey = [[ud stringForKey:@"or_api_key"] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]] ?: @"";
     if (apiKey.length == 0) {
-    if ([UIAlertController class]) {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"Settings" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
-            [self openSettings];
-        }]];
-        [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-        [self presentViewController:alert animated:YES completion:nil];
-    } else {
-        UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
-        [legacyAlert show];
-    }
-    return;
-}
+        if ([UIAlertController class]) {
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." preferredStyle:UIAlertControllerStyleAlert];
+            [alert addAction:[UIAlertAction actionWithTitle:@"Settings" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+                [self openSettings];
+            }]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+            [self presentViewController:alert animated:YES completion:nil];
+        } else {
+            UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"OpenRouter Key Required" message:@"Open Settings and paste your OpenRouter API key (sk-or-v1-...) to start chatting." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+            [legacyAlert show];
+        }
+        return;
     }
 
     self.inputField.text = @"";
@@ -496,6 +499,20 @@ if ([UIAlertController class]) {
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     return (NSInteger)self.messages.count;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if ([UIAlertController class]) {
+        return UITableViewAutomaticDimension;
+    }
+    NSDictionary *msg = self.messages[(NSUInteger)indexPath.row];
+    NSString *text = msg[@"content"] ?: @"";
+    CGFloat maxTextWidth = MAX(140.0, tableView.bounds.size.width - 106.0);
+    CGRect rect = [text boundingRectWithSize:CGSizeMake(maxTextWidth, CGFLOAT_MAX)
+                                     options:NSStringDrawingUsesLineFragmentOrigin | NSStringDrawingUsesFontLeading
+                                  attributes:@{NSFontAttributeName: [UIFont systemFontOfSize:16.0]}
+                                     context:nil];
+    return ceil(rect.size.height) + 34.0;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
