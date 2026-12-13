@@ -286,20 +286,13 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
     [self.tableView scrollToRowAtIndexPath:last atScrollPosition:UITableViewScrollPositionBottom animated:animated];
 }
 
-- (void)handleLongPress:(UILongPressGestureRecognizer *)gesture {
-    if (gesture.state != UIGestureRecognizerStateBegan) return;
-    CGPoint pt = [gesture locationInView:self.tableView];
-    NSIndexPath *indexPath = [self.tableView indexPathForRowAtPoint:pt];
-    if (!indexPath) return;
-
-    NSDictionary *msg = self.messages[(NSUInteger)indexPath.row];
-    NSString *content = msg[@"content"] ?: @"";
-    if (content.length == 0) return;
-
-    [UIPasteboard generalPasteboard].string = content;
+if ([UIAlertController class]) {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Copied" message:@"Message copied to clipboard." preferredStyle:UIAlertControllerStyleAlert];
     [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
+} else {
+    UIAlertView *legacyAlert = [[UIAlertView alloc] initWithTitle:@"Copied" message:@"Message copied to clipboard." delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+    [legacyAlert show];
 }
 
 - (void)openModelPicker {
@@ -340,12 +333,16 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
 }
 
 - (void)clearButtonTapped {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Clear Chat" message:@"Remove all messages in this conversation?" preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"Clear" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
-        [self clearConversation];
-    }]];
-    [self presentViewController:alert animated:YES completion:nil];
+    if ([UIAlertController class]) {
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Clear Chat" message:@"Delete all messages?" preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Cancel" style:UIAlertActionStyleCancel handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:@"Clear" style:UIAlertActionStyleDestructive handler:^(UIAlertAction * _Nonnull action) {
+            [self settingsDidRequestClearHistory];
+        }]];
+        [self presentViewController:alert animated:YES completion:nil];
+    } else {
+        [self settingsDidRequestClearHistory];
+    }
 }
 
 - (void)clearConversation {
