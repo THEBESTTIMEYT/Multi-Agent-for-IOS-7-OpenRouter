@@ -71,7 +71,7 @@ NSString * const kPrefTemperature = @"or_temperature";
     [self.tempSlider addTarget:self action:@selector(sliderChanged:) forControlEvents:UIControlEventValueChanged];
 
     self.tempValueLabel = [[UILabel alloc] initWithFrame:CGRectMake(0, 0, 38, 24)];
-    self.tempValueLabel.font = [UIFont monospacedDigitSystemFontOfSize:14.0 weight:UIFontWeightMedium];
+    self.tempValueLabel.font = [UIFont systemFontOfSize:14.0];
     self.tempValueLabel.textColor = [UIColor darkGrayColor];
     self.tempValueLabel.textAlignment = NSTextAlignmentRight;
     self.tempValueLabel.text = [NSString stringWithFormat:@"%.1f", temp];
