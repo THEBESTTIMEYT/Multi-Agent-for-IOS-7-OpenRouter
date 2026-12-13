@@ -95,7 +95,7 @@ static NSString * const kSavedModelNameKey = @"or_selected_model_name";
 
 @end
 
-@interface ChatViewController () <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate, ModelPickerDelegate, SettingsViewControllerDelegate>
+@interface ChatViewController () <UITableViewDataSource, UITableViewDelegate, UITextFieldDelegate, ModelPickerDelegate, SettingsViewControllerDelegate, NSURLSessionDelegate>
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UIView *composerBar;
 @property (nonatomic, strong) UITextField *inputField;
