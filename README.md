@@ -36,4 +36,4 @@ Install the app directly via Cydia or download the `.ipa` from the **[Releases](
 
 <img width="3424" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (3)" src="https://github.com/user-attachments/assets/bf2fd593-809b-45aa-9947-c7ac1ef2a1d7" />
 
-** *full instruction in [setup instruction](ios-legacy-ipa/README.md)* **
+** *full instruction in [setup instructions](ios-legacy-ipa/README.md)* **
