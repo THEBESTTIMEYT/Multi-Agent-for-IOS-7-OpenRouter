@@ -8,7 +8,7 @@
 ---
 
 ### ✨ Key Features
-* **Fully Works on iOS 7 up to iOS 10 :** Includes a built-in `ISRG Root X1` certificate, so just download and use **Easy as that**.
+* **Fully Works on iOS 7 up to iOS 10 :** Includes a built-in `ISRG Root X1` certificate, so just download and use **Easy as that!**.
 * **Multi-Model Support:** Switch easily between free and paid OpenRouter models (`Llama`, `Gemma`, `Nemotron`, etc.).
   
 <img width="3423" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (2)" src="https://github.com/user-attachments/assets/762dbc7b-d7ef-4c62-9ef7-c50c4942f6e6" />
