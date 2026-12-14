@@ -1,6 +1,6 @@
 # Multi Agent for iOS (7.0 – 10.3.4)
 
-> An **AI-coded**, lightweight native Objective-C client powered by **OpenRouter** — bringing modern free and paid AI models to legacy 32-bit iOS devices (tested **only** on iPad 2 iOS 9.3.5).
+> An lightweight native Objective-C client powered by **OpenRouter** — bringing modern free and paid AI models to legacy 32-bit iOS devices (tested **only** on iPad 2 iOS 9.3.5).
 
 <img width="3504" height="2632" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (1)" src="https://github.com/user-attachments/assets/5dc042c4-a3f1-4e31-b7e0-0e4e659a185b" />
 
@@ -36,3 +36,5 @@ Install the app directly via Cydia or download the `.ipa` from the **[Releases](
 <img width="3424" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (3)" src="https://github.com/user-attachments/assets/bf2fd593-809b-45aa-9947-c7ac1ef2a1d7" />
 
 ** *full instruction in [setup instructions](ios-legacy-ipa/README.md)* **
+
+*NOTE: This app have some AI CODE but its checked and its safe and secure (and even if it has any problem i will fix it ASAP)*
