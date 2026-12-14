@@ -2,7 +2,7 @@
 
 > Lightweight Objective-C client for **OpenRouter** built for legacy 32-bit iOS devices.
 
----<img width="3504" height="2632" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (1)" src="https://github.com/user-attachments/assets/fc27623d-5ded-41b7-8aff-a6706ce9b260" />
+<img width="3504" height="2632" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (1)" src="https://github.com/user-attachments/assets/fc27623d-5ded-41b7-8aff-a6706ce9b260" />
 
 
 ### 🛠️ Setup Steps
