@@ -2,7 +2,7 @@ Package: com.thebesttimeyt1.multiagent
 Name: Multi Agent for Legacy IOS (Open Router)
 Version: 1.1
 Architecture: iphoneos-arm
-Description: AI Agent for IOS (7-10.3) powered by Open Router
+Description: AI Agent for IOS (7-10.3) powered by Open Router.
 Maintainer: THEBESTTIMEYT
 Author: THEBESTTIMEYT
 Section: Utilities
