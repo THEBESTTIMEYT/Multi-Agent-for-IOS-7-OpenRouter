@@ -1,6 +1,6 @@
 # Multi Agent for iOS (7.0 – 10.3.4)
 
-> An **AI-coded**, lightweight native Objective-C client powered by **OpenRouter** — bringing modern free and paid AI models to legacy 32-bit iOS devices (tested on iPad 2 iOS 9.3.5).
+> An **AI-coded**, lightweight native Objective-C client powered by **OpenRouter** — bringing modern free and paid AI models to legacy 32-bit iOS devices (tested **only** on iPad 2 iOS 9.3.5).
 
 <img width="3504" height="2632" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (1)" src="https://github.com/user-attachments/assets/5dc042c4-a3f1-4e31-b7e0-0e4e659a185b" />
 
