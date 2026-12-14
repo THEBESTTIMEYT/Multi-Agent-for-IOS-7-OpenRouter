@@ -7,10 +7,10 @@
 
 ---
 
-### ✨ Key Highlights
-* **Works Out of the Box on iOS 7–10:** Includes a built-in `ISRG Root X1` certificate, so no manual certificate installation is needed.
+### ✨ Key Features
+* **Fully Works on iOS 7 up to iOS 10 :** Includes a built-in `ISRG Root X1` certificate, so just download and use **Easy as that**.
 * **Multi-Model Support:** Switch easily between free and paid OpenRouter models (`Llama`, `Gemma`, `Nemotron`, etc.).
-
+* 
 <img width="3423" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (2)" src="https://github.com/user-attachments/assets/762dbc7b-d7ef-4c62-9ef7-c50c4942f6e6" />
 
 
@@ -28,7 +28,7 @@ https://thebesttimeyt.github.io
 
 ---
 
-### 🚀 Quick Setup
+### 🚀 How to Setup
 1. Install **Multi Agent** from the Cydia Repo above (or sideload the `.ipa` with **AppSync Unified**).
 2. Open the app and tap **Settings** in the top right corner.
 3. Get a free or paid API key from [OpenRouter.ai](https://openrouter.ai) (`sk-or-v1-...`).
@@ -36,3 +36,4 @@ https://thebesttimeyt.github.io
 
 <img width="3424" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (3)" src="https://github.com/user-attachments/assets/bf2fd593-809b-45aa-9947-c7ac1ef2a1d7" />
 
+** *full instruction in ios-legacy-ipa/README.md* **
