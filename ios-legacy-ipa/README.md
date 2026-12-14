@@ -1,10 +1,17 @@
-# Multi Agent For IOS (7-10.3) .
-An AI CODED Agent for **Open Router** That makes you use both free and paid AI Agents on old IOS devices 
-# TO SETUP THE APP 
-1- Download the app via GitHub Or **Cydia REPO** *https://thebesttimeyt.github.io*
-2- Download App Sync -if it isn't downloaded- and open the app
-3- Open app settings menu inside the app
-4- Go to *Open Router* website and sign up or login 
-5- Get your free or paid API Key 
-6- Copy and paste you API Key in the app setting menu
-7- And your'e done , **ENJOY!**
+# Multi Agent for iOS (7.0 – 10.3.4)
+
+> Lightweight Objective-C client for **OpenRouter** built for legacy 32-bit iOS devices.
+
+---<img width="3504" height="2632" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (1)" src="https://github.com/user-attachments/assets/fc27623d-5ded-41b7-8aff-a6706ce9b260" />
+
+
+### 🛠️ Setup Steps
+
+1. **Install the App:** Add the Cydia repo (`https://thebesttimeyt.github.io`) and install **Multi Agent**, or install the `.ipa` (requires **AppSync Unified**).
+2. **Open Settings:** Launch the app and tap **Settings** in the top navigation bar.
+3. **Get an API Key:** Sign in at [OpenRouter.ai](https://openrouter.ai) and generate a free or paid API key.
+4. **Activate & Chat:** Paste your key (`sk-or-v1-...`) into the **API Key** field, tap **Done**, and enjoy!
+
+<img width="3424" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (3)" src="https://github.com/user-attachments/assets/e3c3ed56-eee8-4082-928b-181d86662476" />
+
+
