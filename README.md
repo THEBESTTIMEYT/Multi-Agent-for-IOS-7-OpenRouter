@@ -20,7 +20,7 @@
 Install the app directly via Cydia or download the `.ipa` from the **[Releases](../../releases)** page:
 
 **Cydia Repo URL:** `https://thebesttimeyt.github.io`
-[![Add to Cydia](https://img.shields.io/badge/Add_to_Cydia-Copy_URL-007aff?style=for-the-badge)](https://thebesttimeyt.github.io/)
+[![Add to Cydia](https://img.shields.io/badge/Add_to_Cydia-Copy_URL-007aff?style=flat)](https://thebesttimeyt.github.io/)
 
 <img width="3426" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (4)" src="https://github.com/user-attachments/assets/ec552705-5c86-4307-9621-5796bf813d6f" />
 
