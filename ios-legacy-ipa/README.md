@@ -14,4 +14,6 @@
 
 <img width="3424" height="2571" alt="Shadow-Room-Ipad-Pro-Free-Mockup-Mockupcloud (3)" src="https://github.com/user-attachments/assets/e3c3ed56-eee8-4082-928b-181d86662476" />
 
+---
+> **Disclaimer:** *Multi Agent* is an independent, unofficial open-source client and is not affiliated with, endorsed, or sponsored by OpenRouter, OpenAI, Google, Apple etc.
 
